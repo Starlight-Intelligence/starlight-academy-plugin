@@ -36,3 +36,7 @@ brief example and inspect its package before testing it in your host.
 It is source for review and is not yet included in the marketplaces. See the
 [implementation and release packet](docs/builder-lab/ROADMAP.md) for the remaining
 behavior, directory and commercial gates.
+
+## Practice capability evaluation
+
+Use the [Capability Evidence Lab](docs/academy/capability-evidence-lab.md) to compare acquisition and workflow reliability on synthetic evidence. This optional Operator practice runs offline.
