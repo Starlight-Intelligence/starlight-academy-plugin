@@ -13,6 +13,13 @@ Your chosen host provides the AI conversation under its own data policy.
 Teachers are fictional teaching methods, not separately running models or human
 instructors. Switching teacher roles is not independent review.
 
+## See your path
+
+See your path: download [`docs/academy/path/index.html`](https://github.com/Starlight-Intelligence/starlight-academy-plugin/blob/main/docs/academy/path/index.html)
+and open it in any browser. Load or start a quest record to see your light, the
+practice steps you have recorded and your next move, and to make a share card.
+It works offline, needs no account and sends nothing. Nothing on it is graded.
+
 ## Connect and practice
 
 Use https://starlightintelligence.academy/academy/connect for the current

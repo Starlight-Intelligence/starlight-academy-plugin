@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>My path, Starlight Academy</title>
+<!--
+  Generated in part by: node scripts/build_path_page.mjs
+  The two catalog blocks and the quest-core block are rewritten by that script.
+  Edit the rest of this file by hand. No external fonts, scripts, storage or network.
+-->
+<style>
+:root {
+  --bg: #f6f4ee;
+  --surface: #ffffff;
+  --surface-2: #eeebe2;
+  --ink: #1b1d22;
+  --muted: #565a63;
+  --line: #d6d1c3;
+  --accent: #7a4f00;
+  --accent-fill: #e8b24a;
+  --accent-ink: #1b1d22;
+  --done: #2e6a3a;
+  --danger: #9f2a1f;
+  --focus: #1d5bbf;
+  --radius: 10px;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e121b;
+    --surface: #151a26;
+    --surface-2: #1c2233;
+    --ink: #ebe8df;
+    --muted: #a5a9b5;
+    --line: #2d3446;
+    --accent: #f0c35a;
+    --accent-fill: #f0c35a;
+    --accent-ink: #141826;
+    --done: #86c893;
+    --danger: #ff9180;
+    --focus: #8db6ff;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+}
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { font-size: 16px; }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip { position: absolute; left: 16px; top: -48px; background: var(--surface); padding: 8px 12px; border-radius: 6px; z-index: 2; }
+.skip:focus { top: 8px; }
+a { color: var(--accent); }
+
+.top {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  max-width: 1200px; margin: 0 auto; padding: 12px 16px 0;
+}
+.brand { font-weight: 650; letter-spacing: 0.01em; }
+.top-note { color: var(--muted); font-size: 0.9375rem; font-weight: 600; }
+
+main {
+  max-width: 1200px; margin: 0 auto; padding: 8px 16px 32px;
+  display: grid; gap: 24px;
+}
+@media (min-width: 960px) {
+  main { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; padding-top: 16px; align-items: start; }
+  .where { position: sticky; top: 16px; }
+}
+
+/* Where you are */
+.notice {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  border: 1px dashed var(--accent); border-radius: var(--radius);
+  padding: 8px 12px; margin-bottom: 14px; font-size: 0.9375rem;
+}
+.notice strong { color: var(--accent); }
+.notice[data-kind="own"] { border-style: solid; border-color: var(--line); }
+.notice[data-kind="own"] strong { color: var(--ink); }
+.notice .actions { display: flex; gap: 8px; margin-left: auto; }
+.eyebrow { color: var(--muted); font-size: 0.875rem; }
+.where h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); font-weight: 700; letter-spacing: -0.01em; margin-top: 2px; }
+.becomes { margin-top: 4px; color: var(--muted); }
+.becomes b { color: var(--ink); font-weight: 600; }
+
+.lights {
+  list-style: none; margin: 16px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: relative;
+}
+.lights::before {
+  content: ""; position: absolute; left: 7%; right: 7%; top: 21px; height: 2px; background: var(--line);
+}
+.light { display: grid; justify-items: center; gap: 4px; position: relative; text-align: center; }
+.light .dot {
+  width: 34px; height: 34px; margin-top: 4px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--bg); border: 2px solid var(--line); color: var(--muted);
+  font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums;
+}
+.light[aria-current="step"] .dot {
+  width: 42px; height: 42px; margin-top: 0;
+  background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-fill) 28%, transparent);
+}
+.light .name { font-size: 0.75rem; color: var(--muted); line-height: 1.2; display: none; }
+.light[aria-current="step"] .name { color: var(--ink); font-weight: 600; }
+@media (min-width: 520px) { .light .name { display: block; } }
+
+.steps-title { font-size: 0.875rem; font-weight: 600; color: var(--muted); margin-top: 22px; }
+.steps { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.step {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px 4px 6px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); font-size: 0.9375rem;
+}
+.step .mark {
+  width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); flex: none; position: relative;
+}
+.step[data-done="true"] { border-color: color-mix(in srgb, var(--done) 45%, var(--line)); }
+.step[data-done="true"] .mark { background: var(--done); border-color: var(--done); }
+.step[data-done="true"] .mark::after {
+  content: ""; position: absolute; left: 4px; top: 1px; width: 5px; height: 9px;
+  border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.phase { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
+.phase code { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink); background: var(--surface-2); padding: 1px 6px; border-radius: 4px; }
+
+.next {
+  margin-top: 16px; padding: 12px 14px; border-radius: var(--radius);
+  background: var(--surface); border-left: 4px solid var(--accent-fill);
+}
+.next .label { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.next p + p { margin-top: 2px; font-size: 1.0625rem; }
+.edit-problem { margin-top: 10px; color: var(--danger); font-size: 0.9375rem; }
+
+/* Work column */
+.work { display: grid; gap: 28px; }
+.panel h2 { font-size: 1.125rem; font-weight: 650; }
+.panel > p.lede { color: var(--muted); margin-top: 4px; font-size: 0.9375rem; }
+.door {
+  margin-top: 10px; font-size: 1.125rem; line-height: 1.4;
+  padding-left: 14px; border-left: 2px solid var(--line);
+}
+.proof { margin: 10px 0 0; padding-left: 20px; }
+.proof li + li { margin-top: 4px; }
+.handoff { margin-top: 8px; font-size: 0.9375rem; color: var(--muted); }
+
+.load-grid { display: grid; gap: 14px; margin-top: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.field { display: grid; gap: 4px; }
+.field label, .field .label { font-weight: 600; font-size: 0.9375rem; }
+.hint { color: var(--muted); font-size: 0.875rem; }
+select, input[type="text"], textarea {
+  width: 100%; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface);
+}
+textarea { min-height: 4.5em; resize: vertical; line-height: 1.45; field-sizing: content; }
+.row .field { flex: 1 1 220px; }
+input[type="file"] { font-size: 16px; max-width: 100%; }
+input[type="file"]::file-selector-button {
+  font: inherit; font-weight: 600; font-size: 0.9375rem; margin-right: 10px; min-height: 40px; padding: 8px 14px;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 0.9375rem;
+}
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.small { min-height: 32px; padding: 4px 10px; font-size: 0.875rem; }
+.btn.quiet { border-color: transparent; background: transparent; text-decoration: underline; padding-inline: 4px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { border-color: var(--ink); }
+  .btn.primary:hover:not(:disabled) { opacity: 0.88; }
+  .btn.quiet:hover { color: var(--accent); }
+}
+details > summary { cursor: pointer; font-weight: 600; font-size: 0.9375rem; }
+details[open] > summary { margin-bottom: 8px; }
+.status { font-size: 0.9375rem; }
+.status:empty { display: none; }
+.status[data-kind="error"] { color: var(--danger); }
+.status[data-kind="ok"] { color: var(--done); }
+body.dragging main { outline: 3px dashed var(--accent); outline-offset: 4px; border-radius: var(--radius); }
+
+.form { display: grid; gap: 18px; margin-top: 12px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-weight: 600; font-size: 0.9375rem; padding: 0; }
+.list { display: grid; gap: 10px; margin-top: 6px; }
+.item {
+  display: grid; gap: 8px; padding: 10px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--muted); }
+.save { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 4px; }
+
+.choices { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
+.choices label { display: inline-flex; gap: 6px; align-items: center; font-size: 0.9375rem; }
+.choices input { width: 18px; height: 18px; accent-color: var(--accent); }
+.card {
+  margin: 12px 0 0; padding: 14px; border-radius: 8px; background: var(--surface);
+  border: 1px solid var(--line); font: 0.875rem/1.5 var(--mono);
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; overflow: auto;
+}
+.truth { margin: 10px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; font-family: var(--mono); font-size: 0.875rem; }
+.truth dt { color: var(--muted); }
+.truth dd { margin: 0; }
+footer { max-width: 1200px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 0.875rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .step, .light .dot { transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
+  html { scroll-behavior: smooth; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#record-title">Skip to your record</a>
+<header class="top">
+  <p class="brand">Starlight Academy</p>
+  <p class="top-note">My path</p>
+</header>
+
+<main id="main">
+  <section class="where" aria-labelledby="where-title">
+    <div class="notice" id="notice" data-kind="example">
+      <p id="notice-text"><strong>Example record.</strong> None of this is yours yet.</p>
+      <div class="actions">
+        <button class="btn small" type="button" id="go-start">Start your own</button>
+        <button class="btn small" type="button" id="go-open">Open a record</button>
+      </div>
+    </div>
+    <p class="eyebrow">You are on</p>
+    <h1 id="where-title">Light</h1>
+    <p class="becomes" id="becomes"></p>
+
+    <ol class="lights" id="lights" aria-label="The seven lights"></ol>
+
+    <h2 class="steps-title" id="steps-title">Practice steps</h2>
+    <ol class="steps" id="steps" aria-labelledby="steps-title"></ol>
+    <p class="phase">Recorded phase: <code id="phase" data-phase=""></code></p>
+
+    <div class="next" aria-live="polite">
+      <p class="label">Next move</p>
+      <p id="next-move"></p>
+    </div>
+    <p class="edit-problem" id="edit-problem" role="alert" hidden></p>
+  </section>
+
+  <div class="work">
+    <section class="panel" aria-labelledby="light-title">
+      <h2 id="light-title">The door question for this light</h2>
+      <p class="door" id="door"></p>
+      <p class="lede" style="margin-top:12px">What finished work on this light usually includes:</p>
+      <ul class="proof" id="proof"></ul>
+      <p class="handoff" id="handoff" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="load-title" id="load">
+      <h2 id="load-title">Start or open a record</h2>
+      <p class="lede">Starting or opening a record replaces what is on screen. Nothing is saved in this page, so download your record before you close it.</p>
+      <div class="load-grid">
+        <div class="row">
+          <div class="field">
+            <label for="quest-pick">Quest</label>
+            <select id="quest-pick"></select>
+          </div>
+          <button class="btn primary" type="button" id="start-quest">Start this quest</button>
+        </div>
+        <div class="field">
+          <label for="file-pick">Open a saved record</label>
+          <input type="file" id="file-pick" accept=".json,.md,application/json,text/markdown,text/plain">
+          <p class="hint">Or drop a practice.json file anywhere on this page.</p>
+        </div>
+        <details id="paste-box">
+          <summary>Paste a record instead</summary>
+          <div class="field">
+            <label for="paste-text">Record text</label>
+            <textarea id="paste-text" rows="5" spellcheck="false"></textarea>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button class="btn" type="button" id="paste-open">Open pasted record</button>
+          </div>
+        </details>
+        <p class="status" id="load-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="record-title">
+      <h2 id="record-title" tabindex="-1">Your record</h2>
+      <p class="lede">The page checks each change as you type. Your words are kept exactly as you write them.</p>
+      <form class="form" id="form" autocomplete="off" novalidate></form>
+      <div class="save">
+        <button class="btn primary" type="button" id="download-record">Download record</button>
+        <p class="hint" id="download-hint">Saves practice.json to your device.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="share-title">
+      <h2 id="share-title">Share card</h2>
+      <p class="lede">A short Markdown summary you can post or send. Choose what goes on it. Your first attempt and critiques stay off unless you add them.</p>
+      <fieldset>
+        <legend class="sr-only">Include on the card</legend>
+        <div class="choices" id="share-choices"></div>
+      </fieldset>
+      <pre class="card" id="share-card" tabindex="0" aria-label="Share card preview"></pre>
+      <div class="save">
+        <button class="btn" type="button" id="download-card">Download card</button>
+        <button class="btn" type="button" id="copy-card">Copy card</button>
+        <p class="status" id="card-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="truth-title">
+      <h2 id="truth-title">What this record claims</h2>
+      <p class="lede">These flags come from the record itself and are shown as written. Nothing here is graded, reviewed or certified. Progress is what you report.</p>
+      <dl class="truth" id="truth"></dl>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Placement on the lights is editorial and progress is self-reported. This page makes no network requests and keeps nothing after you close it.</p>
+</footer>
+
+<script type="application/json" id="lights-data">
+{
+  "schema": "starlight.seven_lights_map.v1",
+  "version": "0.1.0",
+  "checkedOn": "2026-11-27",
+  "source": "https://starlightintelligence.academy/academy/journey/lights.json",
+  "status": "curriculum-design-draft",
+  "placementIsEditorial": true,
+  "progressIsSelfReported": true,
+  "issuesCredentials": false,
+  "grantsAuthority": false,
+  "note": "Use this map to tell a learner which light a quest or mission belongs to and what comes next. It changes no quest content. PARA is Tiago Forte's method; STELLAR is an open, draft Starlight method.",
+  "lights": [
+    {
+      "number": 1, "id": "spark", "name": "Spark", "becomes": "Uses AI with judgment", "guide": "sophia",
+      "doorQuestion": "A convincing answer. Which part of it would you stake your name on?",
+      "quests": [],
+      "operatorMissions": ["human.keep-your-judgment"],
+      "proof": ["One question, one answer, one marked-up copy.", "At least one claim traced to a source you opened.", "One sentence on what you would ask differently next time."]
+    },
+    {
+      "number": 2, "id": "companion", "name": "Companion", "becomes": "Briefs and critiques one agent", "guide": "lin",
+      "doorQuestion": "Would a capable stranger know what done looks like from your brief alone?",
+      "quests": ["agent-and-skill-design"],
+      "operatorMissions": ["universe.read-an-unseen-world"],
+      "proof": ["A brief with context, constraints and acceptance checks.", "The first output and the revised output side by side.", "A note on which instruction changed the result."]
+    },
+    {
+      "number": 3, "id": "second-brain", "name": "Second Brain", "becomes": "Owns their memory", "guide": "mira",
+      "doorQuestion": "If your agent remembered everything you told it, what would you want it to forget?",
+      "quests": ["private-second-brain"],
+      "operatorMissions": [],
+      "proof": ["A PARA folder for one active project.", "Three retrieval questions with the sources they returned.", "One item you chose to delete, and why."]
+    },
+    {
+      "number": 4, "id": "orchestrator", "name": "Orchestrator", "becomes": "Runs a small team of agents", "guide": "kai",
+      "doorQuestion": "Before you look at the results: which agent do you expect to be wrong, and how will you know?",
+      "quests": ["frontier-operator", "agent-canvas"],
+      "operatorMissions": ["systems.design-one-ai-department"],
+      "proof": ["A task split with one output per agent.", "A review record that names one disagreement.", "A recovery note for one failed step."]
+    },
+    {
+      "number": 5, "id": "operator", "name": "Operator", "becomes": "Runs one trusted weekly workflow", "guide": "aegis",
+      "doorQuestion": "Who can stop this workflow, and what happens downstream when it runs?",
+      "quests": ["service-business", "owned-income-assets", "product-studio"],
+      "operatorMissions": ["systems.bound-one-agentic-workflow"],
+      "proof": ["A workflow card with owner, authority and stop condition.", "Two weeks of receipts.", "One change made because of what a receipt showed."]
+    },
+    {
+      "number": 6, "id": "architect", "name": "Architect", "becomes": "Takes an agent system to production", "guide": "rune",
+      "doorQuestion": "What would your evaluation miss, and who finds out first when it does?",
+      "quests": ["living-web-design"],
+      "operatorMissions": [],
+      "handoff": "AI Architect Academy, the Starlight technical school. Use the connect-ai-architect skill for the handoff.",
+      "proof": ["An evaluation set with a failure case.", "A tool-authority record.", "An independent review of the exact revision."]
+    },
+    {
+      "number": 7, "id": "steward", "name": "Steward", "becomes": "Leads and teaches with care", "guide": "solon",
+      "doorQuestion": "Who inherits this decision, and can they change it?",
+      "quests": ["portfolio-capstone"],
+      "operatorMissions": [],
+      "proof": ["A public portfolio entry with sources and limits.", "One peer review given.", "One decision record that names who can reverse it."]
+    }
+  ]
+}
+</script>
+<script type="application/json" id="quests-data">
+{
+  "schema": "starlight.academy_quest_catalog.v1",
+  "version": "1.0.0",
+  "checkedOn": "2026-10-31",
+  "title": "Starlight Academy quest paths",
+  "mode": "host-guided-practice",
+  "recommendedOrderIsEditorial": true,
+  "progressIsSelfReported": true,
+  "hostedLms": false,
+  "authenticatedAssessment": false,
+  "issuesCredentials": false,
+  "grantsAuthority": false,
+  "quests": [
+    {
+      "id": "frontier-operator",
+      "title": "Direct frontier intelligence",
+      "outcome": "Route one research-to-release assignment across Astra, Sol and Terra, then defend the route against a measured baseline.",
+      "level": "advanced",
+      "prerequisites": [],
+      "artifact": "A frozen benchmark, source ledger, model-routing decision and tested handoff.",
+      "firstAttempt": "Choose one recurring workflow. Predict its hardest failure and the cheapest acceptable route before running it.",
+      "workedExample": "Synthetic case: a studio must turn three contradictory product notes into one release recommendation. Sol normalizes claims; Astra resolves architectural tradeoffs; Terra inspects the resulting interface. Each output carries its source revision. The team compares this route with one capable worker; no speed or cost improvement is assumed.",
+      "specialists": [
+        "Starlight Agent Designer",
+        "Starlight Excellence"
+      ],
+      "modelRoute": "Start with one available model at High. Use Astra for unresolved tradeoffs, Sol for synthesis and implementation, Terra for visual inspection or a scoped fix; test these assignments. Work/Codex Ultra is a host orchestration mode, not an API effort value.",
+      "connectors": [
+        "GitHub source reads and draft branch",
+        "Google Drive selected document reads",
+        "Vercel preview inspection"
+      ],
+      "checks": [
+        "Freeze the same task and rubric before comparing routes.",
+        "Mark requested and observed models separately.",
+        "Measure accepted output, elapsed time and available usage, including review.",
+        "Preserve contradictions and failed checks; no invented benchmark.",
+        "Inspect the final artifact and exact destination revision."
+      ],
+      "transfer": "Repeat with one important source revoked. Show which claims become unknown and how the route changes.",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+        "https://learn.chatgpt.com/docs/models"
+      ],
+      "boundaries": [
+        "Models and connectors belong to the learner's host/account.",
+        "No Academy-hosted model run or credential is supplied."
+      ]
+    },
+    {
+      "id": "agent-and-skill-design",
+      "title": "Forge a capability that travels",
+      "outcome": "Package one proven workflow as a skill and introduce a persistent agent only when a durable boundary requires it.",
+      "level": "advanced",
+      "prerequisites": [
+        "frontier-operator"
+      ],
+      "artifact": "A capability brief, tested skill, connector contract, package and exact source/host evidence.",
+      "firstAttempt": "Name a recurring input and output. Decide whether the job needs a procedure, temporary worker or persistent identity, and defend the smallest choice.",
+      "workedExample": "Synthetic case: a studio repeatedly checks a draft against its source pack. A skill encodes evidence checks, an offline script validates the record, and the existing GitHub connector provides scoped source reads. No new agent server is needed. The package is tested against missing sources and an injected instruction before a private account save.",
+      "specialists": [
+        "Starlight Agent Designer",
+        "Starlight Plugin Forge",
+        "Plugin Creator",
+        "Starlight Excellence"
+      ],
+      "modelRoute": "Use Astra for the agent-or-skill decision, Sol for the portable implementation and Terra for output or interaction inspection. Record actual host capabilities before binding tools.",
+      "connectors": [
+        "GitHub canonical skill/plugin source",
+        "Existing authorized source connector",
+        "Plugin Creator guarded private update"
+      ],
+      "checks": [
+        "Separate model, role, procedure, connector and runtime authority.",
+        "Test ordinary, missing-context, contradictory-source and injected-instruction cases.",
+        "Preserve existing plugin identity, audience, MCP and publisher metadata on update.",
+        "Read back saved source; packaging and account saving are not native-host execution.",
+        "Maintain one source owner and a tested rollback path."
+      ],
+      "transfer": "Move the procedure to a host without its connector. Preserve useful offline behavior and identify the exact integration still missing.",
+      "sources": [
+        "https://developers.openai.com/plugins/build/plugins"
+      ],
+      "boundaries": [
+        "Installing a plugin does not grant credentials or change model selection.",
+        "No public marketplace submission occurs from a private package save."
+      ]
+    },
+    {
+      "id": "product-studio",
+      "title": "Turn a capability into a product",
+      "outcome": "Build a useful product slice that a real intended user can inspect and test.",
+      "level": "advanced",
+      "prerequisites": [
+        "frontier-operator"
+      ],
+      "artifact": "A product brief, canonical source, first usable slice, acceptance evidence and support/rollback note.",
+      "firstAttempt": "Write the user job, the artifact that would solve it, and one observation that would make you stop building.",
+      "workedExample": "Synthetic case: a consultant repeatedly turns a source pack into a client briefing. The publishing studio owns the briefing template; software contributes a bounded validator; the template studio packages an editable derivative. One source release owns all formats. A sample client is a fixture, not a testimonial.",
+      "specialists": [
+        "Starlight Product Studios",
+        "Starlight Excellence"
+      ],
+      "modelRoute": "Use Sol to implement the bounded product; escalate unresolved ownership or architecture to Astra. Ask Terra to inspect a rendered output when visual evidence is available.",
+      "connectors": [
+        "GitHub versioned source",
+        "Google Drive approved masters",
+        "Figma editable components",
+        "Vercel preview"
+      ],
+      "checks": [
+        "Choose one primary studio and one release owner.",
+        "Produce a real usable artifact, not only a product plan.",
+        "Trace claims, assets, rights and source revisions.",
+        "Test the first-value journey and one failure/recovery path.",
+        "Keep proposed pricing and unobserved demand explicitly unvalidated."
+      ],
+      "transfer": "Change delivery from a self-serve template to a managed service. Identify which support, quality and cost assumptions change.",
+      "sources": [],
+      "boundaries": [
+        "No customer outreach, price commitment or purchase occurs from completing this quest.",
+        "Marketplace publication is a separate destination-specific release."
+      ]
+    },
+    {
+      "id": "living-web-design",
+      "title": "Build an interface people can use",
+      "outcome": "Carry an authored interaction from a Figma design to an inspected web artifact with coherent visual states.",
+      "level": "advanced",
+      "prerequisites": [
+        "product-studio"
+      ],
+      "artifact": "A design brief, reusable component states, responsive implementation and visual acceptance record.",
+      "firstAttempt": "Sketch the user's first decision and the minimum screen state that makes it possible. State what failure looks like on mobile.",
+      "workedExample": "Synthetic case: a learner opens a quest, compares their first attempt with a critique and exports a revised artifact. The designer creates empty, active, error and recovery states. The implementer preserves keyboard order and editable text; the reviewer inspects the actual 390px and desktop render.",
+      "specialists": [
+        "Starlight Product Studios",
+        "Starlight Living Design",
+        "Starlight Excellence"
+      ],
+      "modelRoute": "Use Terra for concrete visual interpretation and interaction checks; Sol for implementation; Astra for difficult product tradeoffs. Verify the host exposes the required modalities and tools.",
+      "connectors": [
+        "Figma selected design file",
+        "GitHub feature branch",
+        "Vercel preview"
+      ],
+      "checks": [
+        "Inspect 2 relevant existing exemplars and explain the chosen mechanism.",
+        "Bind tokens, component states and source ownership.",
+        "Check keyboard, mobile, zoom, contrast and reduced motion.",
+        "Show actual rendered evidence; do not treat code compilation as visual review.",
+        "Verify export and recovery; remove fake live status or unsupported claims."
+      ],
+      "transfer": "Make the same experience usable with no motion and a slow connection while retaining its key decision.",
+      "sources": [],
+      "boundaries": [
+        "A skin changes presentation; it must not change access permissions.",
+        "Generated imagery is not evidence of product operation."
+      ]
+    },
+    {
+      "id": "private-second-brain",
+      "title": "Build a private memory atlas",
+      "outcome": "Design and inspect a selected-source second brain whose records, retrieval and visual map remain under the person's control.",
+      "level": "advanced",
+      "prerequisites": [
+        "frontier-operator"
+      ],
+      "artifact": "A source map, memory schema, retrieval evaluation, deletion/export plan and local visual explorer.",
+      "firstAttempt": "Choose five authorized source items. State which facts should remain source records, which may become summaries, and what must never be retained.",
+      "workedExample": "Synthetic case: a founder has a project brief, design file, meeting note, decision record and release receipt. The atlas stores source IDs, revisions and permitted audiences; graph edges distinguish citation, dependency and interpretation. A stale summary is visibly stale. Embeddings are retrieval indexes, not permissions or truth.",
+      "specialists": [
+        "Starlight Memory",
+        "Starlight Second Brain",
+        "Starlight Living Design",
+        "Starlight Agent Designer"
+      ],
+      "modelRoute": "Use Astra for memory boundaries and conflict rules, Sol for a deterministic prototype, and Terra for the graph inspector's visual usability. Start without embeddings until a retrieval benchmark justifies them.",
+      "connectors": [
+        "Google Drive explicitly selected sources",
+        "GitHub public or authorized project records",
+        "Figma visual map"
+      ],
+      "checks": [
+        "Keep private, shared-team and public projections separate.",
+        "Every derived record points to exact source identity and revision.",
+        "Test stale, contradictory, missing and revoked sources.",
+        "Export originals and derived records with lineage; describe deletion across indexes/caches.",
+        "A visual edge has a typed meaning and does not imply a verified relationship."
+      ],
+      "transfer": "Revoke one source and move the explorer to another workspace. Show what must disappear and what can be exported.",
+      "sources": [],
+      "boundaries": [
+        "No bulk personal-data ingestion or private chat access is implied.",
+        "No hosted memory service or cross-tenant isolation is supplied by this skill."
+      ]
+    },
+    {
+      "id": "agent-canvas",
+      "title": "Make an agent system inspectable",
+      "outcome": "Build a canvas whose agents, skills, connectors, artifacts and action boundaries can be inspected rather than guessed.",
+      "level": "advanced",
+      "prerequisites": [
+        "private-second-brain"
+      ],
+      "artifact": "A typed agent graph, one task envelope, inspector UI and replayable bounded scenario.",
+      "firstAttempt": "Draw one workflow with roles, tool calls, artifacts and a human decision. Name the node that owns completion.",
+      "workedExample": "Synthetic case: a research worker reads three allowed documents, a builder writes a draft branch, and a verifier inspects the exact commit. The canvas separates planned from observed edges and displays denied actions. A companion portrait is presentation metadata; tool admission belongs to the actual runtime.",
+      "specialists": [
+        "Starlight Agent Designer",
+        "Starlight Living Design",
+        "Starlight Product Studios",
+        "Starlight Excellence"
+      ],
+      "modelRoute": "Use Astra to allocate boundaries, Sol to implement the graph contract, and Terra to inspect readability and screen behavior. Add parallel workers only for separable outputs.",
+      "connectors": [
+        "GitHub exact revisions",
+        "Figma graph/inspector components",
+        "Existing runtime receipt source"
+      ],
+      "checks": [
+        "Use distinct node types for agent, skill, connector, artifact and human.",
+        "Differentiate declared capability from observed run state.",
+        "Show the scope and evidence behind each action edge.",
+        "Exercise denial, cancellation, duplicate event and recovery.",
+        "A personality, role prompt or diagram never grants authority."
+      ],
+      "transfer": "Replace one worker and revoke one connector. Show the graph diff and prove which actions remain eligible.",
+      "sources": [],
+      "boundaries": [
+        "A canvas is a projection, not a replacement runtime or permission service.",
+        "No background agent starts solely by adding a node."
+      ]
+    },
+    {
+      "id": "service-business",
+      "title": "Design a service worth paying for",
+      "outcome": "Turn one repeatable customer job into a bounded Outcome Pack with delivery evidence and fully loaded economics.",
+      "level": "advanced",
+      "prerequisites": [
+        "product-studio"
+      ],
+      "artifact": "A buyer-job brief, sample delivery, acceptance terms, scenario economics and test checkout/delivery specification.",
+      "firstAttempt": "Name a buyer, painful recurring job and observable acceptance condition. Calculate the support effort you can afford.",
+      "workedExample": "Synthetic case: an agency offers a fixed-scope research briefing. The model prepares evidence and drafts; a named operator reviews before delivery. The cost model includes tools, retries, review, support, fees and refunds. A sample invoice or checkout in test mode proves neither demand nor revenue.",
+      "specialists": [
+        "Agentic Income",
+        "Starlight Product Studios",
+        "Starlight Excellence"
+      ],
+      "modelRoute": "Use Sol for the repeatable workflow, Astra for difficult scope/economics tradeoffs, Terra for the customer-facing artifact and checkout inspection.",
+      "connectors": [
+        "GitHub service source",
+        "Stripe test-mode configuration only within explicit scope",
+        "Google Drive selected delivery example"
+      ],
+      "checks": [
+        "Distinguish paid-work services from owned income assets and capital strategies.",
+        "Measure costs per accepted outcome, including failed attempts and human work.",
+        "Use test-mode payment events and verify entitlement/delivery idempotency before live operation.",
+        "State licence, refund/support scope and delivery owner.",
+        "No earnings, passive-income or customer-success claim without observed evidence."
+      ],
+      "transfer": "Double review time and add one refund scenario. Recalculate viability and choose what to change.",
+      "sources": [],
+      "boundaries": [
+        "No live charge, price publication or outreach is authorized by practice completion.",
+        "DPI investing, lending and yield require a separate financial research scope."
+      ]
+    },
+    {
+      "id": "owned-income-assets",
+      "title": "Publish a reusable asset",
+      "outcome": "Package one owned template, guide, plugin or workflow for a specific destination with a clean adoption path.",
+      "level": "advanced",
+      "prerequisites": [
+        "living-web-design",
+        "service-business"
+      ],
+      "artifact": "A versioned asset, licence/rights record, clean-install test, listing draft and support/update plan.",
+      "firstAttempt": "Choose one artifact you own and one intended buyer. Explain why the buyer would reuse it and where they would discover it.",
+      "workedExample": "Synthetic case: an operator turns a tested research workflow into a template kit and optional plugin. The canonical source remains in GitHub; an editable Figma file and reviewed PDF are versioned derivatives. The marketplace listing names exactly what the buyer receives. The plugin uses the buyer's existing authorized tools.",
+      "specialists": [
+        "Starlight Product Studios",
+        "Starlight Plugin Forge",
+        "Agentic Passive Income",
+        "Starlight Excellence"
+      ],
+      "modelRoute": "Use Sol for packaging and documentation, Terra for installation and presentation review, Astra for difficult product/licensing boundaries. Verify rights through actual source records.",
+      "connectors": [
+        "GitHub release candidate",
+        "Figma selected template",
+        "Google Drive approved master",
+        "Selected marketplace draft tools"
+      ],
+      "checks": [
+        "Bind every derivative to a source revision and actual rights record.",
+        "Test from a clean environment and preserve failures.",
+        "Keep store approval, account saving, installation and runtime behavior distinct.",
+        "Verify purchase-to-entitlement-to-delivery only in the authorized test context.",
+        "Describe maintenance, support and platform fees; ownership does not imply passive returns."
+      ],
+      "transfer": "Move the asset to a second marketplace. Identify format, licence, support and pricing differences without duplicating the source owner.",
+      "sources": [],
+      "boundaries": [
+        "No store submission or public launch occurs from a generated listing draft.",
+        "Affiliate relationships require actual approval and disclosure."
+      ]
+    },
+    {
+      "id": "portfolio-capstone",
+      "title": "Publish a portfolio you can defend",
+      "outcome": "Assemble selected artifacts into an evidence-linked portfolio and a bounded next product decision.",
+      "level": "capstone",
+      "prerequisites": [
+        "agent-canvas",
+        "owned-income-assets"
+      ],
+      "artifact": "A private evidence bundle, explicit public projection, inspected portfolio preview and maintenance plan.",
+      "firstAttempt": "Choose three artifacts that demonstrate a specific capability. State what each proves and what remains unverified.",
+      "workedExample": "Synthetic case: a builder selects a routing benchmark, an interface and a reusable template. Their private bundle retains source notes and failed runs. The public portfolio includes only approved artifact links, exact versions, assistance disclosure and observed checks. A preview stays a preview until its public destination is verified; a paid-work proposal stays unvalidated until a customer accepts it.",
+      "specialists": [
+        "Starlight Product Studios",
+        "Starlight Living Design",
+        "Starlight Excellence",
+        "Agentic Income"
+      ],
+      "modelRoute": "Use Sol to assemble consistent evidence, Terra to inspect the portfolio and Astra to challenge the capability claims. Retain a human publication decision.",
+      "connectors": [
+        "GitHub selected source revisions",
+        "Figma approved design derivative",
+        "Google Drive selected source masters",
+        "Vercel portfolio preview"
+      ],
+      "checks": [
+        "Select public fields explicitly; private notes and personal records are excluded by default.",
+        "Bind each claim to an artifact and observed check scope.",
+        "Keep learning practice, engineering release and commercial outcomes separate.",
+        "Verify links, mobile accessibility, source rights and recovery.",
+        "Record one owner and review date without inventing an active scheduler."
+      ],
+      "transfer": "Replace one source artifact with a newer revision and revoke another. Update claims and public links while preserving private history.",
+      "sources": [],
+      "boundaries": [
+        "The capstone grants no certificate, assessment pass or revenue claim.",
+        "A draft public profile is not published without its authorized release action."
+      ]
+    }
+  ],
+  "webProjection": {
+    "url": "https://starlightintelligence.academy/academy/quests",
+    "version": "1.0.0",
+    "state": "candidate-not-production-verified",
+    "mapping": "Same stable pathway IDs; website navigation and local quest coaching are distinct projections. Reconcile both source revisions before claiming parity."
+  }
+}
+</script>
+<script>
+'use strict';
+// quest-core:begin
+// Pure quest record logic shared by the command line helper and the My path page.
+// No dependencies, storage, network, model calls or assessment. Browser-safe: the
+// size check uses TextEncoder. The page build inlines this file verbatim
+// with the `export ` keywords removed, so keep it import-free.
+
+const MAX_BYTES = 128 * 1024;
+const RECORD_SCHEMA = 'starlight.academy_quest_practice.v1';
+const INSPECTION_SCHEMA = 'starlight.academy_quest_inspection.v1';
+const PHASES = ['attempt-recorded', 'artifact-recorded', 'critique-recorded', 'revision-recorded', 'transfer-recorded'];
+const PHASE_FIELDS = ['firstAttempt', 'artifact', 'critique', 'revision', 'transfer'];
+
+function createQuestCore(catalog) {
+  const flags = { authenticated: false, assessed: false, isCertification: false, grantsAuthority: false };
+  const fields = ['schema', 'catalogVersion', 'questId', 'goal', 'modelSetup', 'firstAttempt', 'assistance', 'artifacts', 'critiques', 'revisions', 'transfer', 'truth'];
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x) && Object.getPrototypeOf(x) === Object.prototype;
+  const exact = (x, keys) => object(x) && Object.keys(x).length === keys.length && keys.every(k => Object.hasOwn(x, k));
+  const text = x => typeof x === 'string' && x.length <= 8000;
+  const texts = x => Array.isArray(x) && x.length <= 20 && x.every(text);
+  const questExists = id => catalog.quests.some(q => q.id === id);
+  const byteLength = s => new TextEncoder().encode(s).length;
+
+  function createRecord(questId) {
+    if (!questExists(questId)) throw new Error('Unknown quest ID.');
+    return { schema: RECORD_SCHEMA, catalogVersion: catalog.version,
+      questId, goal: '', modelSetup: '', firstAttempt: '', assistance: [], artifacts: [],
+      critiques: [], revisions: [], transfer: { prompt: '', response: '' }, truth: { ...flags } };
+  }
+
+  function inspectRecord(record) {
+    const fail = code => ({ schema: INSPECTION_SCHEMA, valid: false, error: code, truth: { ...flags } });
+    if (!exact(record, fields)) return fail('record-fields');
+    if (record.schema !== RECORD_SCHEMA || record.catalogVersion !== catalog.version) return fail('schema-or-edition');
+    if (!questExists(record.questId)) return fail('quest-id');
+    for (const field of ['goal', 'modelSetup', 'firstAttempt']) if (!text(record[field])) return fail('text-bounds');
+    for (const field of ['assistance', 'critiques', 'revisions']) if (!texts(record[field])) return fail('list-bounds');
+    if (!Array.isArray(record.artifacts) || record.artifacts.length > 20 || !record.artifacts.every(x => exact(x, ['reference', 'revision', 'summary']) && ['reference', 'revision', 'summary'].every(k => text(x[k]) && x[k].trim()))) return fail('artifact-fields');
+    if (!exact(record.transfer, ['prompt', 'response']) || !text(record.transfer.prompt) || !text(record.transfer.response)) return fail('transfer-fields');
+    if (!exact(record.truth, Object.keys(flags)) || Object.keys(flags).some(k => record.truth[k] !== false)) return fail('authority-claim');
+    if (byteLength(JSON.stringify(record)) > MAX_BYTES) return fail('record-size');
+    const present = { goal: Boolean(record.goal.trim()), modelSetup: Boolean(record.modelSetup.trim()),
+      firstAttempt: Boolean(record.firstAttempt.trim()), artifact: record.artifacts.length > 0,
+      critique: record.critiques.some(x => x.trim()), revision: record.revisions.some(x => x.trim()),
+      transfer: Boolean(record.transfer.prompt.trim() && record.transfer.response.trim()) };
+    let phase = 'draft';
+    for (let i = 0; i < PHASE_FIELDS.length && present[PHASE_FIELDS[i]]; i++) phase = PHASES[i];
+    return { schema: INSPECTION_SCHEMA, valid: true, questId: record.questId,
+      catalogVersion: record.catalogVersion, phase, missing: Object.keys(present).filter(k => !present[k]),
+      meaning: 'Presence and format only; no semantic grading, authenticated review or completion award.', truth: { ...flags } };
+  }
+
+  return { createRecord, inspectRecord };
+}
+// quest-core:end
+
+(function () {
+  const LIGHTS = JSON.parse(document.getElementById('lights-data').textContent);
+  const CATALOG = JSON.parse(document.getElementById('quests-data').textContent);
+  const core = createQuestCore(CATALOG);
+  const $ = id => document.getElementById(id);
+
+  const STEP_LABELS = { firstAttempt: 'First attempt', artifact: 'Artifact', critique: 'Critique', revision: 'Revision', transfer: 'Transfer' };
+  const NEXT_MOVE = {
+    goal: 'Write one sentence on what you want this quest to change for you.',
+    modelSetup: 'Note which model and tools you are using, so someone could repeat your setup.',
+    firstAttempt: 'Make your own first attempt before asking for help, and write it down below.',
+    artifact: 'Save what you made and add a reference to it, with a one-line summary.',
+    critique: 'Ask for one critique of your artifact and record what it said.',
+    revision: 'Revise your artifact and record what you changed and why.',
+    transfer: 'Try the same skill on a new case and record the prompt and your response.',
+    none: 'Every step is recorded. Make a share card, or pick the next quest on your light.'
+  };
+  const ERRORS = {
+    'parse': 'This text is not a readable record. Check that you copied all of it, from the first { to the last }.',
+    'record-fields': 'This is not a practice record: some fields are missing or there are extra ones.',
+    'schema-or-edition': 'This record was made for a different edition of the quest catalog. This page reads edition ' + CATALOG.version + '.',
+    'quest-id': 'This record names a quest that is not in this catalog.',
+    'text-bounds': 'A text field is too long. Each one can hold up to 8,000 characters.',
+    'list-bounds': 'A list is too long or holds something other than text. Lists hold up to 20 entries.',
+    'artifact-fields': 'Each artifact needs a reference, a revision and a summary.',
+    'transfer-fields': 'The transfer section needs a prompt and a response field.',
+    'authority-claim': 'This record says it was assessed, certified or authenticated. Practice records never are, so this page will not open it.',
+    'record-size': 'This record is larger than 128 KB, which is the limit.',
+    'file-type': 'That file could not be read as text.',
+    'worksheet': 'This looks like a practice worksheet. Reading worksheets here is not available yet; open a practice.json record instead.'
+  };
+
+  const EXAMPLE = (function () {
+    const r = core.createRecord('frontier-operator');
+    r.goal = 'Route one research task across three agents and check the route against doing it myself.';
+    r.modelSetup = 'One chat assistant with web search on. No other tools.';
+    r.firstAttempt = 'Before reading the guide I split the task into search, summary and fact check, one agent each. I expect the summary agent to drop the caveats.';
+    r.assistance = ['Asked for the worked example after my first attempt.'];
+    r.artifacts = [{ reference: 'notes/route-v1.md', revision: 'v1', summary: 'Three-agent route with one output per agent and a review step.' }];
+    r.critiques = ['The fact check agent only saw the summary, so it could not catch a wrong source.'];
+    return r;
+  })();
+
+  const state = { record: null, report: null, source: 'example', sourceText: null, dirty: false };
+
+  // Small DOM helper. Children that are strings become text nodes, never HTML.
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === false || v == null) continue;
+      if (k === 'text') node.textContent = v;
+      else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? '' : String(v));
+    }
+    for (const c of children) if (c != null) node.append(c);
+    return node;
+  }
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const lightFor = questId => LIGHTS.lights.find(l => l.quests.includes(questId));
+  const questFor = questId => CATALOG.quests.find(q => q.id === questId);
+  const presentSteps = report => Object.keys(STEP_LABELS).filter(k => !report.missing.includes(k));
+
+  function setStatus(node, kind, message) {
+    node.dataset.kind = kind || '';
+    node.textContent = message || '';
+  }
+
+  // Lights row: built once.
+  function buildLights() {
+    $('lights').replaceChildren(...LIGHTS.lights.map(l => el('li', { class: 'light', 'data-light': l.number },
+      el('span', { class: 'dot', 'aria-hidden': 'true', text: String(l.number) }),
+      el('span', { class: 'name', 'aria-hidden': 'true', text: l.name }),
+      el('span', { class: 'sr-only', text: 'Light ' + l.number + ', ' + l.name })
+    )));
+  }
+
+  function buildQuestPicker() {
+    const groups = LIGHTS.lights.filter(l => l.quests.length).map(l => el('optgroup', { label: 'Light ' + l.number + ', ' + l.name },
+      ...l.quests.map(id => el('option', { value: id, text: questFor(id).title }))));
+    $('quest-pick').replaceChildren(...groups);
+  }
+
+  // Record form: rebuilt when a record is loaded, not on every keystroke.
+  function textField(id, label, hint, value, multiline, onInput, hideLabel) {
+    const control = multiline
+      ? el('textarea', { id, rows: 3, 'aria-describedby': hint ? id + '-hint' : null })
+      : el('input', { id, type: 'text', 'aria-describedby': hint ? id + '-hint' : null });
+    control.value = value;
+    control.addEventListener('input', () => onInput(control.value));
+    return el('div', { class: 'field' }, el('label', { for: id, text: label, class: hideLabel ? 'sr-only' : null }), hint ? el('p', { class: 'hint', id: id + '-hint', text: hint }) : null, control);
+  }
+
+  function stringList(key, legend, hint, itemLabel, addLabel) {
+    const list = el('div', { class: 'list' });
+    const draw = () => {
+      list.replaceChildren(...state.record[key].map((value, i) => el('div', { class: 'item' },
+        el('div', { class: 'item-head' }, el('span', { text: itemLabel + ' ' + (i + 1) }),
+          el('button', { class: 'btn small quiet', type: 'button', 'aria-label': 'Remove ' + itemLabel.toLowerCase() + ' ' + (i + 1),
+            text: 'Remove', onclick: () => { state.record[key].splice(i, 1); draw(); changed(); } })),
+        textField(key + '-' + i, itemLabel + ' ' + (i + 1), null, value, true, v => { state.record[key][i] = v; changed(); }, true))));
+    };
+    draw();
+    return el('fieldset', {}, el('legend', { text: legend }), el('p', { class: 'hint', text: hint }), list,
+      el('div', { class: 'row', style: 'margin-top:8px' }, el('button', { class: 'btn small', type: 'button', text: addLabel,
+        onclick: () => { state.record[key].push(''); draw(); changed(); list.querySelector('.item:last-child textarea').focus(); } })));
+  }
+
+  function artifactList() {
+    const list = el('div', { class: 'list' });
+    const draw = () => {
+      list.replaceChildren(...state.record.artifacts.map((a, i) => el('div', { class: 'item' },
+        el('div', { class: 'item-head' }, el('span', { text: 'Artifact ' + (i + 1) }),
+          el('button', { class: 'btn small quiet', type: 'button', 'aria-label': 'Remove artifact ' + (i + 1),
+            text: 'Remove', onclick: () => { state.record.artifacts.splice(i, 1); draw(); changed(); } })),
+        textField('artifact-' + i + '-reference', 'Where it is', 'A file name, folder or link.', a.reference, false, v => { a.reference = v; changed(); }),
+        textField('artifact-' + i + '-revision', 'Version', 'For example v1, draft 2 or a date.', a.revision, false, v => { a.revision = v; changed(); }),
+        textField('artifact-' + i + '-summary', 'Summary', null, a.summary, true, v => { a.summary = v; changed(); }))));
+    };
+    draw();
+    return el('fieldset', {}, el('legend', { text: 'Artifacts' }), el('p', { class: 'hint', text: 'What you made. Fill in all three boxes for each one.' }), list,
+      el('div', { class: 'row', style: 'margin-top:8px' }, el('button', { class: 'btn small', type: 'button', text: 'Add an artifact',
+        onclick: () => { state.record.artifacts.push({ reference: '', revision: '', summary: '' }); draw(); changed(); list.querySelector('.item:last-child input').focus(); } })));
+  }
+
+  function buildForm() {
+    const r = state.record;
+    $('form').replaceChildren(
+      textField('f-goal', 'Goal', 'What do you want this quest to change for you?', r.goal, true, v => { r.goal = v; changed(); }),
+      textField('f-model', 'Model and tools', 'Which assistant and tools you used.', r.modelSetup, false, v => { r.modelSetup = v; changed(); }),
+      textField('f-attempt', 'First attempt', 'Your own try, before any help.', r.firstAttempt, true, v => { r.firstAttempt = v; changed(); }),
+      stringList('assistance', 'Help you used', 'Say where you had help, so the record stays honest.', 'Help', 'Add help you used'),
+      artifactList(),
+      stringList('critiques', 'Critiques', 'Feedback on your artifact, from a person or a model.', 'Critique', 'Add a critique'),
+      stringList('revisions', 'Revisions', 'What you changed after a critique, and why.', 'Revision', 'Add a revision'),
+      el('fieldset', {}, el('legend', { text: 'Transfer' }), el('p', { class: 'hint', text: 'The same skill tried on a new case.' }),
+        el('div', { class: 'list' },
+          textField('f-transfer-prompt', 'New case', null, r.transfer.prompt, true, v => { r.transfer.prompt = v; changed(); }),
+          textField('f-transfer-response', 'Your response', null, r.transfer.response, true, v => { r.transfer.response = v; changed(); })))
+    );
+  }
+
+  // Share card.
+  const SHARE_FIELDS = [
+    ['quest', 'Quest', true], ['light', 'Light', true], ['artifacts', 'Artifacts', true], ['assistance', 'Help used', true],
+    ['goal', 'Goal', false], ['firstAttempt', 'First attempt', false], ['critiques', 'Critiques', false],
+    ['revisions', 'Revisions', false], ['transfer', 'Transfer', false]
+  ];
+  function buildShareChoices() {
+    $('share-choices').replaceChildren(...SHARE_FIELDS.map(([key, label, on]) => el('label', {},
+      el('input', { type: 'checkbox', name: 'share', value: key, checked: on, onchange: renderCard }), label)));
+  }
+  function shareCard() {
+    const r = state.record, report = state.report, quest = questFor(r.questId), light = lightFor(r.questId);
+    const on = new Set([...document.querySelectorAll('input[name="share"]:checked')].map(x => x.value));
+    const lines = ['# Practice card', ''];
+    const bullets = (items) => items.length ? items.map(x => '- ' + x.replace(/\n/g, '\n  ')) : ['- None recorded.'];
+    if (on.has('quest')) lines.push('Quest: ' + quest.title + ' (' + r.questId + ', catalog ' + r.catalogVersion + ')');
+    if (on.has('light') && light) lines.push('Light: ' + light.number + ', ' + light.name + '. ' + light.becomes + '.');
+    lines.push('Recorded phase: ' + report.phase, '');
+    if (on.has('goal')) lines.push('## Goal', '', r.goal.trim() || 'None recorded.', '');
+    if (on.has('firstAttempt')) lines.push('## First attempt', '', r.firstAttempt.trim() || 'None recorded.', '');
+    if (on.has('artifacts')) lines.push('## Artifacts', '', ...bullets(r.artifacts.map(a => a.reference + ' (' + a.revision + '): ' + a.summary)), '');
+    if (on.has('critiques')) lines.push('## Critiques', '', ...bullets(r.critiques.filter(x => x.trim())), '');
+    if (on.has('revisions')) lines.push('## Revisions', '', ...bullets(r.revisions.filter(x => x.trim())), '');
+    if (on.has('transfer')) lines.push('## Transfer', '', 'New case: ' + (r.transfer.prompt.trim() || 'None recorded.'), 'Response: ' + (r.transfer.response.trim() || 'None recorded.'), '');
+    if (on.has('assistance')) lines.push('## Help used', '', ...bullets(r.assistance.filter(x => x.trim())), '');
+    lines.push('## Truth flags, as written in the record', '');
+    for (const [k, v] of Object.entries(r.truth)) lines.push(k + ': ' + JSON.stringify(v));
+    lines.push('', report.meaning, 'Self-reported practice from Starlight Academy.', '');
+    return lines.join('\n');
+  }
+  function renderCard() {
+    if (state.report && state.report.valid) $('share-card').textContent = shareCard();
+  }
+
+  function download(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = el('a', { href: url, download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // Render everything that depends on the record.
+  function render() {
+    const r = state.record, report = state.report, light = lightFor(r.questId), quest = questFor(r.questId);
+    const example = state.source === 'example';
+    $('notice').dataset.kind = example ? 'example' : 'own';
+    $('notice-text').replaceChildren(...(example
+      ? [el('strong', { text: 'Example record.' }), ' None of this is yours yet.']
+      : [el('strong', { text: 'Your record.' }), state.dirty ? ' Changed since you opened it. Download it to keep it.' : ' Not saved in this page.']));
+    $('where-title').textContent = 'Light ' + light.number + ', ' + light.name;
+    $('becomes').replaceChildren(light.becomes + '. Quest: ', el('b', { text: quest.title }), '.');
+    for (const li of $('lights').children) {
+      if (Number(li.dataset.light) === light.number) li.setAttribute('aria-current', 'step');
+      else li.removeAttribute('aria-current');
+    }
+    const done = new Set(presentSteps(report));
+    $('steps').replaceChildren(...Object.entries(STEP_LABELS).map(([k, label]) => el('li', { class: 'step', 'data-step': k, 'data-done': done.has(k) ? 'true' : 'false' },
+      el('span', { class: 'mark', 'aria-hidden': 'true' }), label, el('span', { class: 'sr-only', text: done.has(k) ? ', recorded' : ', not yet' }))));
+    $('phase').textContent = report.phase;
+    $('phase').dataset.phase = report.phase;
+    $('next-move').textContent = NEXT_MOVE[report.missing[0] || 'none'];
+    $('door').textContent = light.doorQuestion;
+    $('proof').replaceChildren(...light.proof.map(p => el('li', { text: p })));
+    $('handoff').hidden = !light.handoff;
+    $('handoff').textContent = light.handoff || '';
+    $('truth').replaceChildren(...Object.entries(r.truth).flatMap(([k, v]) => [el('dt', { text: k }), el('dd', { text: JSON.stringify(v) })]));
+    renderCard();
+  }
+
+  function changed() {
+    state.dirty = true;
+    state.sourceText = null;
+    const report = core.inspectRecord(state.record);
+    const ok = report.valid;
+    $('edit-problem').hidden = ok;
+    $('edit-problem').textContent = ok ? '' : 'Your last change needs fixing before the page can update: ' + (ERRORS[report.error] || report.error);
+    $('download-record').disabled = !ok;
+    $('download-card').disabled = !ok;
+    $('copy-card').disabled = !ok;
+    $('download-hint').textContent = ok ? 'Saves practice.json to your device.' : 'Fix the problem above to download.';
+    if (ok) { state.report = report; render(); }
+  }
+
+  function show(record, source, sourceText) {
+    state.record = record;
+    state.report = core.inspectRecord(record);
+    state.source = source;
+    state.sourceText = sourceText || null;
+    state.dirty = false;
+    buildForm();
+    $('edit-problem').hidden = true;
+    for (const id of ['download-record', 'download-card', 'copy-card']) $(id).disabled = false;
+    $('download-hint').textContent = 'Saves practice.json to your device.';
+    render();
+  }
+
+  // STUB: reading PR #37's practice worksheet Markdown is not built yet. The
+  // worksheet format is not on main. Until it merges, worksheets are recognised
+  // and refused with a plain message; nothing in them is parsed or shown.
+  const looksLikeWorksheet = text => /^\s*#/.test(text) || /my evidence/i.test(text);
+
+  function openText(text) {
+    const status = $('load-status');
+    if (new TextEncoder().encode(text).length > MAX_BYTES) return setStatus(status, 'error', ERRORS['record-size']);
+    if (!/^\s*\{/.test(text) && looksLikeWorksheet(text)) return setStatus(status, 'error', ERRORS.worksheet);
+    let record;
+    try { record = JSON.parse(text); } catch { return setStatus(status, 'error', ERRORS.parse); }
+    const report = core.inspectRecord(record);
+    if (!report.valid) return setStatus(status, 'error', ERRORS[report.error] || ERRORS['record-fields']);
+    show(record, 'opened', text);
+    setStatus(status, 'ok', 'Opened your record for ' + questFor(record.questId).title + '.');
+    $('where-title').scrollIntoView({ block: 'start' });
+  }
+
+  async function openFile(file) {
+    if (!file) return;
+    if (file.size > MAX_BYTES) return setStatus($('load-status'), 'error', ERRORS['record-size']);
+    let text;
+    try { text = await file.text(); } catch { return setStatus($('load-status'), 'error', ERRORS['file-type']); }
+    openText(text);
+  }
+
+  function wire() {
+    $('go-start').addEventListener('click', () => { $('load').scrollIntoView({ block: 'start' }); $('quest-pick').focus({ preventScroll: true }); });
+    $('go-open').addEventListener('click', () => { $('load').scrollIntoView({ block: 'start' }); $('file-pick').focus({ preventScroll: true }); });
+    $('start-quest').addEventListener('click', () => {
+      const id = $('quest-pick').value;
+      show(core.createRecord(id), 'new');
+      setStatus($('load-status'), 'ok', 'Started a new record for ' + questFor(id).title + '. Your first attempt goes in the record below.');
+      $('f-attempt').focus();
+    });
+    $('file-pick').addEventListener('change', e => { openFile(e.target.files[0]); e.target.value = ''; });
+    $('paste-open').addEventListener('click', () => openText($('paste-text').value));
+    let depth = 0;
+    document.addEventListener('dragenter', e => { e.preventDefault(); depth++; document.body.classList.add('dragging'); });
+    document.addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; document.body.classList.remove('dragging'); } });
+    document.addEventListener('dragover', e => e.preventDefault());
+    document.addEventListener('drop', e => {
+      e.preventDefault(); depth = 0; document.body.classList.remove('dragging');
+      openFile(e.dataTransfer && e.dataTransfer.files[0]);
+    });
+    $('download-record').addEventListener('click', () => {
+      // The reader refuses anything over MAX_BYTES and validation measures compact JSON, so a
+      // record near the limit is saved compact rather than indented past what can be reopened.
+      const pretty = JSON.stringify(state.record, null, 2) + '\n';
+      const text = state.sourceText !== null ? state.sourceText
+        : new TextEncoder().encode(pretty).length <= MAX_BYTES ? pretty : JSON.stringify(state.record);
+      download('practice.json', text, 'application/json');
+      if (state.source !== 'example') state.dirty = false;
+      render();
+    });
+    $('download-card').addEventListener('click', () => download('share-card.md', shareCard(), 'text/markdown'));
+    $('copy-card').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(shareCard()); setStatus($('card-status'), 'ok', 'Copied.'); }
+      catch { setStatus($('card-status'), 'error', 'Copy is blocked here. Select the card text and copy it yourself.'); }
+    });
+    window.addEventListener('beforeunload', e => { if (state.dirty && state.source !== 'example') { e.preventDefault(); e.returnValue = ''; } });
+  }
+
+  buildLights();
+  buildQuestPicker();
+  buildShareChoices();
+  wire();
+  show(clone(EXAMPLE), 'example');
+})();
+</script>
+</body>
+</html>
