@@ -2,7 +2,7 @@
   "schema": "starlight.academy_connection_source.v2",
   "plugin": "starlight-academy",
   "version": "0.4.0",
-  "payloadRevision": "312d8aa4643cd709bf4d26d082561accb1984dac",
+  "payloadRevision": "1d1435e554aa6930ac7ca42eb5b2effe0ffbb98b",
   "repository": "https://github.com/frankxai/starlight-academy-plugin",
   "sourcePath": "plugins/starlight-academy",
   "sourceDelivery": "Git candidate; private account update handled separately",
