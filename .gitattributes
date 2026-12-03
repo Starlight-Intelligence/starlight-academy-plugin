@@ -1,3 +1,5 @@
 # The connection receipt hashes the authored payload bytes on every platform.
 # Windows checkout must not rewrite LF to CRLF inside this pinned package.
 plugins/starlight-academy/** -text
+# Vendored validators are compared byte-for-byte with their source plugins.
+plugins/starlight-academy-progress/vendor/** -text

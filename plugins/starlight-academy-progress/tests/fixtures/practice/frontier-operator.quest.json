@@ -1,0 +1,22 @@
+{
+  "schema": "starlight.academy_quest_practice.v1",
+  "catalogVersion": "1.0.0",
+  "questId": "frontier-operator",
+  "goal": "Route one research task across two models and keep the evidence.",
+  "modelSetup": "",
+  "firstAttempt": "CANARY-QUEST-ATTEMPT Use the larger model for planning only.",
+  "assistance": [],
+  "artifacts": [],
+  "critiques": [],
+  "revisions": [],
+  "transfer": {
+    "prompt": "",
+    "response": ""
+  },
+  "truth": {
+    "authenticated": false,
+    "assessed": false,
+    "isCertification": false,
+    "grantsAuthority": false
+  }
+}

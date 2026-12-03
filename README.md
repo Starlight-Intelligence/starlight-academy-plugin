@@ -25,6 +25,22 @@ source, while the [0.1.0 receipt](docs/academy/connection-release-0.1.0.json) ke
 the historical hosted ZIP evidence. Hosted archives are not updated by a Git
 source release. Use the pinned marketplace source for the current connection release.
 
+## See your progress locally
+
+The candidate [Starlight Academy progress](plugins/starlight-academy-progress/README.md)
+command shows what you have attempted, the feedback you kept and one next step,
+from mission and quest records saved in a folder you choose. It runs in a
+terminal without an agent host; one read-only local MCP tool gives an agent the
+same view. It writes nothing and uses no network.
+
+```sh
+node plugins/starlight-academy-progress/bin/academy.mjs progress ~/practice
+```
+
+It is source for review and is not yet included in the marketplaces. The
+[payload contract](docs/academy/progress.md) includes a counts-only tile for the
+desktop Suite.
+
 ## Build your own agent package
 
 The candidate [Starlight Builder Lab](plugins/starlight-builder-lab/README.md)

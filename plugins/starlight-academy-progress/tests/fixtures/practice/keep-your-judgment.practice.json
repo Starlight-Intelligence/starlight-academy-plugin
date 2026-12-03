@@ -1,0 +1,85 @@
+{
+  "schema": "starlight.mission_practice.v1",
+  "mission": {
+    "id": "human.keep-your-judgment",
+    "version": "0.1.0",
+    "digest": "9caa5c8b4ea98d601ddceb2b930888379315d2bb75c915288baff9c5365d1fed"
+  },
+  "learner": {
+    "kind": "human",
+    "sponsor": "",
+    "runtime": ""
+  },
+  "fields": {
+    "orient": {
+      "text": "CANARY-CONTEXT Deciding whether to adopt an AI summary tool for weekly reports.",
+      "assistance": "undeclared",
+      "accommodations": ""
+    },
+    "attempt": {
+      "text": "My unaided view: adopt it for drafts only.",
+      "assistance": "none",
+      "accommodations": ""
+    },
+    "study": {
+      "text": "Read two sources on automation bias.",
+      "assistance": "primary-sources",
+      "accommodations": ""
+    },
+    "build": {
+      "text": "",
+      "assistance": "undeclared",
+      "accommodations": ""
+    },
+    "critique": {
+      "text": "CANARY-CRITIQUE No source check is listed. Send questions to mira@example.org.",
+      "assistance": "peer-or-agent-critique",
+      "accommodations": ""
+    },
+    "reflect": {
+      "text": "I underweighted the cost of verification.",
+      "assistance": "none",
+      "accommodations": ""
+    },
+    "transfer": {
+      "text": "",
+      "assistance": "undeclared",
+      "accommodations": ""
+    }
+  },
+  "artifact": "# Augmentation pact\nUnaided position: drafts only.\nSource check: compare the summary with the raw report each week.",
+  "firstAttempt": {
+    "context": "CANARY-CONTEXT Deciding whether to adopt an AI summary tool for weekly reports.",
+    "learner": {
+      "kind": "human",
+      "sponsor": "",
+      "runtime": ""
+    },
+    "response": {
+      "text": "My unaided view: adopt it for drafts only.",
+      "assistance": "none",
+      "accommodations": ""
+    }
+  },
+  "critiques": [
+    {
+      "artifact": "# Augmentation pact\nUnaided position: drafts only.",
+      "reviewer": "Reviewer-Canary-Mira",
+      "response": {
+        "text": "CANARY-CRITIQUE No source check is listed. Send questions to mira@example.org.",
+        "assistance": "peer-or-agent-critique",
+        "accommodations": ""
+      }
+    }
+  ],
+  "critiqueReviewer": "",
+  "activeStage": "transfer",
+  "transferContext": "",
+  "starterUsed": false,
+  "truth": {
+    "assessed": false,
+    "authenticated": false,
+    "grantsAuthority": false,
+    "isCertification": false
+  }
+}
