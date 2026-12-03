@@ -1108,7 +1108,7 @@ function createQuestCore(catalog) {
       // record near the limit is saved compact rather than indented past what can be reopened.
       const pretty = JSON.stringify(state.record, null, 2) + '\n';
       const text = state.sourceText !== null ? state.sourceText
-        : byteLength(pretty) <= MAX_BYTES ? pretty : JSON.stringify(state.record);
+        : new TextEncoder().encode(pretty).length <= MAX_BYTES ? pretty : JSON.stringify(state.record);
       download('practice.json', text, 'application/json');
       if (state.source !== 'example') state.dirty = false;
       render();
