@@ -1,0 +1,7 @@
+{
+  "name": "starlight-academy-progress",
+  "version": "0.1.0",
+  "description": "See your local Academy practice: what you attempted, the feedback you kept and one next step. Read-only, offline, no account.",
+  "author": {"name": "Starlight Intelligence Systems"},
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "starlight.academy_suite_tile.v1",
+  "app": "starlight-academy",
+  "label": "Academy practice",
+  "state": "needs-attention",
+  "counts": {
+    "records": 2,
+    "withOpenSteps": 2,
+    "needsAttention": 1
+  },
+  "items": [
+    {
+      "kind": "quest",
+      "id": "frontier-operator",
+      "title": "Direct frontier intelligence",
+      "recordedSteps": 2,
+      "totalSteps": 7,
+      "nextStep": "modelSetup"
+    },
+    {
+      "kind": "mission",
+      "id": "human.keep-your-judgment",
+      "title": "Keep your judgment",
+      "recordedSteps": 7,
+      "totalSteps": 8,
+      "nextStep": "transfer"
+    }
+  ],
+  "itemsOmitted": 0,
+  "next": {
+    "kind": "mission",
+    "id": "human.keep-your-judgment",
+    "title": "Keep your judgment",
+    "step": "transfer",
+    "label": "Second context and response recorded"
+  },
+  "scope": "Presence and format only. Nothing here is graded, verified or a credential.",
+  "assessed": false,
+  "authenticated": false,
+  "grantsAuthority": false,
+  "isCertification": false
+}

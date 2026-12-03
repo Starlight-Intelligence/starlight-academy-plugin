@@ -1,0 +1,145 @@
+{
+  "schema": "starlight.academy_progress.v1",
+  "scanned": {
+    "jsonFiles": 4,
+    "records": 2,
+    "needsAttention": 1,
+    "skipped": {
+      "otherJson": 1,
+      "tooLarge": 0,
+      "unreadable": 0
+    },
+    "truncated": false
+  },
+  "records": [
+    {
+      "file": "frontier-operator.quest.json",
+      "kind": "quest",
+      "id": "frontier-operator",
+      "title": "Direct frontier intelligence",
+      "group": "Artifact quest",
+      "steps": [
+        {
+          "id": "goal",
+          "label": "Goal named",
+          "recorded": true
+        },
+        {
+          "id": "modelSetup",
+          "label": "Model setup noted",
+          "recorded": false
+        },
+        {
+          "id": "firstAttempt",
+          "label": "First attempt recorded",
+          "recorded": true
+        },
+        {
+          "id": "artifact",
+          "label": "Artifact referenced",
+          "recorded": false
+        },
+        {
+          "id": "critique",
+          "label": "Critique recorded",
+          "recorded": false
+        },
+        {
+          "id": "revision",
+          "label": "Revision recorded",
+          "recorded": false
+        },
+        {
+          "id": "transfer",
+          "label": "Transfer recorded",
+          "recorded": false
+        }
+      ],
+      "feedback": {
+        "count": 0,
+        "appliesToCurrentArtifact": null,
+        "latestExcerpt": null
+      },
+      "next": {
+        "step": "modelSetup",
+        "action": "Note the model and effort you actually observed in modelSetup."
+      }
+    },
+    {
+      "file": "keep-your-judgment.practice.json",
+      "kind": "mission",
+      "id": "human.keep-your-judgment",
+      "title": "Keep your judgment",
+      "group": "Human Intelligence",
+      "steps": [
+        {
+          "id": "orient",
+          "label": "Context named",
+          "recorded": true
+        },
+        {
+          "id": "attempt",
+          "label": "First attempt preserved",
+          "recorded": true
+        },
+        {
+          "id": "study",
+          "label": "Source notes recorded",
+          "recorded": true
+        },
+        {
+          "id": "build",
+          "label": "Artifact drafted",
+          "recorded": true
+        },
+        {
+          "id": "critique",
+          "label": "Critique snapshot preserved",
+          "recorded": true
+        },
+        {
+          "id": "revision",
+          "label": "Artifact changed since critique",
+          "recorded": true
+        },
+        {
+          "id": "reflect",
+          "label": "Reflection recorded",
+          "recorded": true
+        },
+        {
+          "id": "transfer",
+          "label": "Second context and response recorded",
+          "recorded": false
+        }
+      ],
+      "feedback": {
+        "count": 1,
+        "appliesToCurrentArtifact": false,
+        "latestExcerpt": "CANARY-CRITIQUE No source check is listed. Send questions to [email removed]"
+      },
+      "next": {
+        "step": "transfer",
+        "action": "Try the method in a different situation. Record the new context and your response."
+      }
+    }
+  ],
+  "needsAttention": [
+    {
+      "file": "notes/claims-a-credential.practice.json",
+      "kind": "mission",
+      "reason": "Practice cannot claim assessment, authentication, certification or authority."
+    }
+  ],
+  "next": {
+    "file": "keep-your-judgment.practice.json",
+    "title": "Keep your judgment",
+    "step": "transfer",
+    "action": "Try the method in a different situation. Record the new context and your response."
+  },
+  "scope": "Presence and format only. Nothing here is graded, verified or a credential.",
+  "assessed": false,
+  "authenticated": false,
+  "grantsAuthority": false,
+  "isCertification": false
+}
