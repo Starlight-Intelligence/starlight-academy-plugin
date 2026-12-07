@@ -37,7 +37,7 @@
         "source": "git-subdir",
         "url": "https://github.com/frankxai/starlight-academy-plugin.git",
         "path": "plugins/starlight-academy",
-        "sha": "4b66a2072d56a33985ffbb93b2715bcba8d0432b"
+        "sha": "7f2eea80144457c5feb61ebfdad50a042c646dce"
       },
       "description": "Practice with public Academy guides, nine artifact quests placed on the Seven Lights, and a local handoff to canonical AI Architect delivery.",
       "version": "0.4.0"
